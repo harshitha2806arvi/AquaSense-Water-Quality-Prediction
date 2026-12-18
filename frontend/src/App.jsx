@@ -1,3 +1,4 @@
+import { predictWater } from "./predict";
 
 import { useState } from "react";
 import "./App.css";
@@ -73,23 +74,7 @@ function App() {
     setError("");
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/predict", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ph: Number(ph),
-          turbidity: Number(turbidity),
-          do_mgL: Number(oxygen),
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Unable to analyse the sample.");
-      }
-
-      const data = await response.json();
+      const data = await predictWater(ph, turbidity, oxygen);
 
       setResult(data);
 
