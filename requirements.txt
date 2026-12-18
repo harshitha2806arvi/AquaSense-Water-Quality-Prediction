@@ -1,0 +1,10 @@
+Water_Quality_ANN/
+│
+├── requirements.txt
+├── backend/
+├── frontend/
+├── dataset/
+├── water_quality_model.keras
+├── scaler.pkl
+├── label_encoder.pkl
+└── train_model.py
